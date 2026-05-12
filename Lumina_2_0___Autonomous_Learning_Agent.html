@@ -1,0 +1,1466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head><base href="https://d16ilfvy4mv02r.cloudfront.net/workspaces/mDO3GExtMJSu9kMlSFvZ1N9o07D39DSv/225ab20c-b0ee-4037-a624-7e045da50167/files/">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>MindVault — Autonomous Learning Agent</title>
+<style>
+:root{
+  --ink:#07090f;--ink2:#0e1018;--ink3:#141926;
+  --cobalt:#0047AB;--cobalt2:#1a6fd8;--cobalt3:rgba(0,71,171,0.15);
+  --glass:rgba(255,255,255,0.04);--glass2:rgba(255,255,255,0.07);--gb:rgba(255,255,255,0.09);
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);
+  --text:#e8eaf6;--text2:#8892b0;--text3:#4a5568;
+  --green:#00f587;--red:#ff4d6d;--amber:#ffb703;--purple:#bd93f9;--pink:#ff79c6;--cyan:#50fa7b;
+  --r:14px;--rs:9px;--shadow:0 8px 40px rgba(0,0,0,.5);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--ink);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:var(--ink2);}::-webkit-scrollbar-thumb{background:var(--cobalt);border-radius:3px;}
+
+/* ── LAYOUT ── */
+.app{display:flex;min-height:100vh;}
+.sidebar{width:250px;background:var(--ink2);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:20px 0;position:fixed;top:0;left:0;height:100vh;z-index:100;transition:transform .3s;}
+.logo{padding:0 18px 24px;display:flex;align-items:center;gap:10px;}
+.logo-orb{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--cobalt),var(--purple));display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 0 20px rgba(0,71,171,.5);}
+.logo-text{font-size:18px;font-weight:800;letter-spacing:-.5px;}
+.logo-ver{font-size:10px;background:linear-gradient(90deg,var(--cobalt2),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;margin-left:2px;}
+.nav-sec{padding:0 10px;margin-bottom:6px;}
+.nav-lbl{font-size:9px;text-transform:uppercase;letter-spacing:2px;color:var(--text3);padding:0 8px;margin-bottom:4px;}
+.n{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--rs);cursor:pointer;color:var(--text2);font-size:13px;transition:all .2s;margin-bottom:1px;position:relative;}
+.n:hover{background:var(--glass2);color:var(--text);}
+.n.on{background:linear-gradient(90deg,rgba(0,71,171,.2),transparent);color:var(--cobalt2);font-weight:600;border-left:2px solid var(--cobalt2);}
+.n .ic{width:18px;text-align:center;font-size:14px;}
+.nbadge{margin-left:auto;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:700;}
+.nb-red{background:rgba(255,77,109,.2);color:var(--red);}
+.nb-blue{background:rgba(0,71,171,.25);color:var(--cobalt2);}
+.sb-foot{margin-top:auto;padding:14px 16px;border-top:1px solid var(--border);}
+.pers-pill{display:flex;align-items:center;gap:9px;padding:8px 10px;background:var(--glass);border:1px solid var(--border);border-radius:var(--rs);cursor:pointer;transition:all .2s;}
+.pers-pill:hover{border-color:var(--cobalt);}
+.pers-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.pa-mot{background:linear-gradient(135deg,#ff6b35,#f7c59f);}
+.pa-aca{background:linear-gradient(135deg,#0047ab,#50fa7b);}
+.pa-sar{background:linear-gradient(135deg,#bd93f9,#ff79c6);}
+.pers-name{font-size:12px;font-weight:600;flex:1;}
+.pers-tag{font-size:9px;color:var(--text3);}
+
+.main{margin-left:250px;flex:1;}
+.topbar{padding:14px 24px;background:var(--ink2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50;}
+.tb-title{font-size:15px;font-weight:700;flex:1;}
+.btn{padding:8px 16px;border-radius:var(--rs);border:none;cursor:pointer;font-size:12px;font-weight:700;transition:all .2s;display:inline-flex;align-items:center;gap:6px;letter-spacing:.3px;}
+.btn-pri{background:var(--cobalt);color:#fff;}
+.btn-pri:hover{background:var(--cobalt2);transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,71,171,.4);}
+.btn-sec{background:var(--glass2);color:var(--text2);border:1px solid var(--border);}
+.btn-sec:hover{background:var(--gb);color:var(--text);}
+.btn-glow{background:linear-gradient(135deg,var(--cobalt),var(--purple));color:#fff;box-shadow:0 4px 20px rgba(0,71,171,.4);}
+.btn-glow:hover{transform:translateY(-1px);box-shadow:0 6px 28px rgba(0,71,171,.6);}
+.btn-sm{padding:6px 12px;font-size:11px;}
+.btn-deep{background:linear-gradient(135deg,#1a1a2e,#16213e);color:var(--purple);border:1px solid rgba(189,147,249,.3);}
+.btn-deep:hover{box-shadow:0 0 20px rgba(189,147,249,.3);}
+.content{padding:24px;}
+.view{display:none;}
+.view.on{display:block;}
+
+/* ── BENTO GRID ── */
+.bento{display:grid;gap:14px;}
+.bento-2{grid-template-columns:repeat(2,1fr);}
+.bento-3{grid-template-columns:repeat(3,1fr);}
+.bento-12{grid-template-columns:1fr 2fr;}
+.bento-21{grid-template-columns:2fr 1fr;}
+.g-card{background:var(--glass);backdrop-filter:blur(24px);border:1px solid var(--border);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:border-color .2s;}
+.g-card:hover{border-color:var(--border2);}
+.g-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);}
+.card-tag{font-size:9px;text-transform:uppercase;letter-spacing:2px;color:var(--text3);margin-bottom:8px;font-weight:700;}
+.card-title{font-size:14px;font-weight:700;margin-bottom:4px;}
+.card-sub{font-size:12px;color:var(--text2);line-height:1.5;}
+.metric-big{font-size:40px;font-weight:900;letter-spacing:-2px;line-height:1;}
+.metric-unit{font-size:13px;color:var(--text2);font-weight:400;}
+
+/* ── BRAIN POWER METER ── */
+.brain-wrap{position:relative;width:120px;height:120px;margin:0 auto;}
+.brain-svg{transform:rotate(-90deg);}
+.brain-bg{fill:none;stroke:var(--ink3);stroke-width:10;}
+.brain-arc{fill:none;stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset 1.5s ease,stroke .5s;}
+.brain-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.brain-pct{font-size:26px;font-weight:900;}
+.brain-lbl{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;}
+
+/* ── PREDICTIVE SCORE ── */
+.pred-track{width:100%;height:6px;background:var(--ink3);border-radius:3px;overflow:visible;position:relative;margin:14px 0;}
+.pred-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--cobalt),var(--cobalt2));transition:width 1s ease;}
+.pred-range{position:absolute;top:-6px;height:18px;background:rgba(0,71,171,.18);border:1px solid rgba(26,111,216,.3);border-radius:3px;transition:all 1s ease;}
+.pred-val{font-size:38px;font-weight:900;color:var(--cobalt2);letter-spacing:-2px;}
+.ci-text{font-size:11px;color:var(--text3);margin-top:2px;}
+
+/* ── FSRS / BLITZ ── */
+.blitz-card{background:linear-gradient(135deg,rgba(255,77,109,.1),rgba(255,183,3,.05));border-color:rgba(255,77,109,.25)!important;}
+.blitz-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;background:rgba(255,77,109,.15);border:1px solid rgba(255,77,109,.3);border-radius:999px;font-size:11px;font-weight:700;color:var(--red);}
+.decay-bar{height:4px;border-radius:2px;margin-top:8px;position:relative;overflow:hidden;background:var(--ink3);}
+.decay-fill{height:100%;border-radius:2px;transition:width .8s ease;}
+
+/* ── DEPENDENCY MAP ── */
+.dep-map{display:flex;flex-direction:column;gap:16px;padding:8px 0;}
+.dep-row{display:flex;align-items:center;gap:12px;}
+.dep-col{flex:1;}
+.dep-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;font-weight:700;}
+.dep-pre .dep-label{color:var(--amber);}
+.dep-core .dep-label{color:var(--cobalt2);}
+.dep-adv .dep-label{color:var(--purple);}
+.dep-node{padding:8px 14px;border-radius:var(--rs);font-size:12px;font-weight:600;margin-bottom:6px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:8px;}
+.dep-node.pre{background:rgba(255,183,3,.1);border:1px solid rgba(255,183,3,.25);color:var(--amber);}
+.dep-node.core{background:var(--cobalt3);border:1px solid rgba(0,71,171,.3);color:var(--cobalt2);}
+.dep-node.adv{background:rgba(189,147,249,.1);border:1px solid rgba(189,147,249,.25);color:var(--purple);}
+.dep-node:hover{transform:translateX(3px);}
+.dep-node.done::after{content:'✓';margin-left:auto;color:var(--green);}
+.dep-connector{display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:18px;}
+
+/* ── SOCRATIC QUIZ ── */
+.soc-bubble{padding:14px 18px;border-radius:14px;font-size:13px;line-height:1.6;margin-bottom:10px;max-width:90%;animation:bubbleIn .3s ease;}
+@keyframes bubbleIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.soc-ai{background:var(--cobalt3);border:1px solid rgba(0,71,171,.25);border-bottom-left-radius:4px;}
+.soc-user{background:var(--glass2);border:1px solid var(--border);border-bottom-right-radius:4px;margin-left:auto;}
+.soc-opts{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+.soc-opt{padding:11px 16px;border:1px solid var(--border);border-radius:var(--rs);background:var(--glass);cursor:pointer;font-size:13px;transition:all .2s;}
+.soc-opt:hover{border-color:var(--cobalt2);background:var(--cobalt3);}
+.soc-opt.wrong{border-color:var(--red);background:rgba(255,77,109,.08);color:var(--red);animation:shake .4s ease;}
+.soc-opt.hint{border-color:var(--amber);background:rgba(255,183,3,.08);color:var(--amber);}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+.chat-area{max-height:340px;overflow-y:auto;padding:4px 0;}
+.soc-input-row{display:flex;gap:8px;margin-top:14px;}
+.soc-input{flex:1;background:var(--glass);border:1px solid var(--border);border-radius:var(--rs);padding:10px 14px;color:var(--text);font-size:13px;outline:none;}
+.soc-input:focus{border-color:var(--cobalt2);}
+
+/* ── PERSONA CARDS ── */
+.persona-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px;}
+.persona-card{padding:18px;border-radius:var(--r);border:2px solid var(--border);cursor:pointer;transition:all .25s;text-align:center;}
+.persona-card:hover{transform:translateY(-3px);}
+.persona-card.sel{border-color:var(--cobalt2);}
+.pc-mot{background:linear-gradient(135deg,rgba(255,107,53,.08),rgba(247,197,159,.04));}
+.pc-mot.sel{border-color:#ff6b35;box-shadow:0 0 20px rgba(255,107,53,.2);}
+.pc-aca{background:linear-gradient(135deg,rgba(0,71,171,.08),rgba(80,250,123,.04));}
+.pc-aca.sel{border-color:var(--cobalt2);box-shadow:0 0 20px rgba(0,71,171,.2);}
+.pc-sar{background:linear-gradient(135deg,rgba(189,147,249,.08),rgba(255,121,198,.04));}
+.pc-sar.sel{border-color:var(--purple);box-shadow:0 0 20px rgba(189,147,249,.2);}
+.pc-icon{font-size:36px;margin-bottom:10px;}
+.pc-name{font-size:14px;font-weight:700;margin-bottom:4px;}
+.pc-desc{font-size:11px;color:var(--text2);line-height:1.4;}
+
+/* ── KNOWLEDGE GALAXY ── */
+#galaxyCanvas{width:100%;border-radius:var(--r);cursor:grab;display:block;background:radial-gradient(ellipse at center,#0a0d1f 0%,#050709 100%);}
+#galaxyCanvas:active{cursor:grabbing;}
+.galaxy-legend{display:flex;gap:16px;margin-top:12px;flex-wrap:wrap;}
+.gleg{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text2);}
+.gleg-dot{width:10px;height:10px;border-radius:50%;}
+
+/* ── PODCAST ── */
+.pod-wave{display:flex;align-items:center;justify-content:center;gap:3px;height:48px;margin:16px 0;}
+.pod-bar{width:4px;border-radius:2px;background:var(--cobalt2);animation:wave 1.2s ease-in-out infinite;}
+@keyframes wave{0%,100%{height:6px;opacity:.4;}50%{height:32px;opacity:1;}}
+.pod-host{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:var(--rs);margin-bottom:8px;}
+.ph-a{background:rgba(0,71,171,.1);border:1px solid rgba(0,71,171,.2);}
+.ph-b{background:rgba(189,147,249,.1);border:1px solid rgba(189,147,249,.2);}
+.ph-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.ph-a .ph-av{background:linear-gradient(135deg,var(--cobalt),var(--cobalt2));}
+.ph-b .ph-av{background:linear-gradient(135deg,var(--purple),var(--pink));}
+.pod-transcript{background:var(--glass);border:1px solid var(--border);border-radius:var(--rs);padding:14px;font-size:12px;line-height:1.7;color:var(--text2);max-height:160px;overflow-y:auto;font-style:italic;}
+.pod-controls{display:flex;align-items:center;gap:10px;margin-top:14px;}
+.pod-prog{flex:1;height:4px;background:var(--ink3);border-radius:2px;overflow:hidden;cursor:pointer;}
+.pod-prog-fill{height:100%;background:linear-gradient(90deg,var(--cobalt),var(--purple));border-radius:2px;transition:width .5s linear;}
+
+/* ── POMODORO ── */
+.pomo-ring{width:180px;height:180px;margin:0 auto;}
+.pomo-timer{font-size:42px;font-weight:900;text-align:center;letter-spacing:-2px;margin:16px 0;}
+.pomo-msg{text-align:center;font-size:13px;color:var(--text2);margin-bottom:20px;}
+.lofi-eq{display:flex;gap:3px;align-items:flex-end;justify-content:center;height:24px;margin-top:8px;}
+.leq{width:4px;border-radius:2px;background:var(--purple);}
+
+/* ── DEEP WORK ── */
+.deep-overlay{position:fixed;inset:0;background:#050709;z-index:500;display:none;flex-direction:column;align-items:center;justify-content:center;}
+.deep-overlay.on{display:flex;}
+.deep-content{text-align:center;max-width:640px;width:100%;padding:24px;}
+.deep-title{font-size:28px;font-weight:900;margin-bottom:8px;background:linear-gradient(135deg,#fff,var(--cobalt2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.deep-lofi{display:flex;gap:4px;align-items:center;justify-content:center;margin:20px 0;}
+.deep-bar{width:5px;border-radius:3px;background:var(--purple);}
+
+/* ── MODALS ── */
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);z-index:300;display:none;align-items:center;justify-content:center;padding:20px;}
+.mo.on{display:flex;}
+.mo-box{background:var(--ink2);border:1px solid var(--border2);border-radius:var(--r);width:100%;max-width:560px;max-height:88vh;display:flex;flex-direction:column;}
+.mo-head{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.mo-title{font-size:15px;font-weight:700;flex:1;}
+.mo-close{background:none;border:none;color:var(--text2);font-size:18px;cursor:pointer;width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;}
+.mo-close:hover{background:var(--glass2);color:var(--text);}
+.mo-body{padding:22px;overflow-y:auto;flex:1;}
+.mo-foot{padding:14px 22px;border-top:1px solid var(--border);display:flex;gap:8px;}
+
+/* ── UPLOAD ── */
+.up-zone{border:2px dashed rgba(0,71,171,.5);border-radius:var(--r);padding:40px;text-align:center;cursor:pointer;transition:all .3s;background:rgba(0,71,171,.02);position:relative;}
+.up-zone:hover,.up-zone.drag{border-color:var(--cobalt2);background:rgba(0,71,171,.06);}
+.up-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.up-icon{font-size:44px;margin-bottom:14px;}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid;}
+
+/* ── PROCESS STEPS ── */
+.ps-list{display:flex;flex-direction:column;gap:8px;margin-top:16px;}
+.ps{display:flex;align-items:center;gap:12px;font-size:13px;padding:10px 14px;border-radius:var(--rs);transition:all .3s;}
+.ps.done{background:rgba(0,245,135,.07);border:1px solid rgba(0,245,135,.15);color:var(--green);}
+.ps.active{background:var(--cobalt3);border:1px solid rgba(0,71,171,.3);color:var(--cobalt2);}
+.ps.wait{background:var(--glass);border:1px solid var(--border);color:var(--text3);}
+.ps-dot{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+.ps.done .ps-dot{background:var(--green);color:#000;}
+.ps.active .ps-dot{background:var(--cobalt);color:#fff;animation:pspin 1s linear infinite;}
+@keyframes pspin{to{transform:rotate(360deg);}}
+.ps.wait .ps-dot{background:var(--ink3);color:var(--text3);}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--ink2);border:1px solid var(--border2);border-radius:var(--rs);padding:11px 18px;font-size:12px;z-index:1000;opacity:0;transform:translateY(16px);transition:all .3s;pointer-events:none;display:flex;align-items:center;gap:8px;max-width:300px;}
+.toast.on{opacity:1;transform:translateY(0);}
+
+/* ── CONFETTI ── */
+.cw{position:fixed;inset:0;pointer-events:none;z-index:999;}
+.cf{position:absolute;border-radius:2px;animation:cffall 3s ease-in forwards;}
+@keyframes cffall{0%{opacity:1;transform:translateY(-20px) rotate(0);}100%{opacity:0;transform:translateY(100vh) rotate(720deg);}}
+
+/* ── MISC ── */
+.pill{padding:3px 10px;border-radius:999px;font-size:10px;font-weight:700;}
+.pill-green{background:rgba(0,245,135,.12);color:var(--green);}
+.pill-red{background:rgba(255,77,109,.12);color:var(--red);}
+.pill-amber{background:rgba(255,183,3,.12);color:var(--amber);}
+.pill-blue{background:rgba(0,71,171,.2);color:var(--cobalt2);}
+.pill-purple{background:rgba(189,147,249,.12);color:var(--purple);}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.progress-sm{height:4px;background:var(--ink3);border-radius:2px;overflow:hidden;margin-top:8px;}
+.progress-sm-fill{height:100%;background:linear-gradient(90deg,var(--cobalt),var(--cobalt2));border-radius:2px;transition:width .8s ease;}
+.glow-g{text-shadow:0 0 12px var(--green);color:var(--green);}
+.glow-r{text-shadow:0 0 12px var(--red);color:var(--red);}
+.shine{background:linear-gradient(135deg,var(--cobalt2),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.sep{height:1px;background:var(--border);margin:14px 0;}
+.fc-3d{perspective:900px;width:100%;max-width:580px;margin:0 auto;}
+.fc-inner{position:relative;width:100%;height:280px;cursor:pointer;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,0,.2,1);}
+.fc-inner.flip{transform:rotateY(180deg);}
+.fc-side{position:absolute;inset:0;border-radius:var(--r);padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;text-align:center;}
+.fc-front{background:linear-gradient(135deg,var(--ink3),var(--ink2));border:1px solid var(--cobalt);box-shadow:0 0 30px rgba(0,71,171,.15);}
+.fc-back{background:linear-gradient(135deg,#07160a,#0a1a10);border:1px solid rgba(0,245,135,.3);transform:rotateY(180deg);}
+.fc-q{font-size:19px;font-weight:700;line-height:1.5;}
+.fc-a{font-size:15px;line-height:1.6;color:var(--green);}
+.swipe-row{display:flex;gap:14px;justify-content:center;margin-top:18px;}
+.sw-btn{width:58px;height:58px;border-radius:50%;border:2px solid;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;transition:all .2s;background:var(--glass);}
+.sw-btn.no{border-color:var(--red);color:var(--red);}
+.sw-btn.no:hover{background:rgba(255,77,109,.12);transform:scale(1.1);}
+.sw-btn.yes{border-color:var(--green);color:var(--green);}
+.sw-btn.yes:hover{background:rgba(0,245,135,.1);transform:scale(1.1);}
+.sw-btn.qm{border-color:var(--amber);color:var(--amber);}
+.sw-btn.qm:hover{background:rgba(255,183,3,.12);transform:scale(1.1);}
+input,textarea{font-family:inherit;}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-250px);}.sidebar.mb-open{transform:translateX(0);}
+  .main{margin-left:0;}.bento-2,.bento-3,.bento-12,.bento-21{grid-template-columns:1fr;}
+  .persona-grid{grid-template-columns:1fr;}.content{padding:14px;}
+}
+.pulse{animation:pulse2 2s ease-in-out infinite;}
+@keyframes pulse2{0%,100%{opacity:1;}50%{opacity:.45;}}
+.shimmer{background:linear-gradient(90deg,var(--glass) 25%,rgba(255,255,255,.06) 50%,var(--glass) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;}
+@keyframes shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sb">
+  <div class="logo">
+    <img src="https://agent.creao.ai/api/files/download?key=workspaces/mDO3GExtMJSu9kMlSFvZ1N9o07D39DSv/225ab20c-b0ee-4037-a624-7e045da50167/uploads/image_73a959eb.png" style="width:34px;height:34px;border-radius:8px;object-fit:contain;filter:invert(1) brightness(2);background:var(--cobalt);padding:4px;flex-shrink:0;"/>
+    <span class="logo-text">MindVault</span>
+  </div>
+  <div class="nav-sec">
+    <div class="nav-lbl">Command Center</div>
+    <div class="n on" onclick="go('dash')"><span class="ic">⬡</span> Dashboard</div>
+    <div class="n" onclick="go('upload')"><span class="ic">📡</span> Upload & Analyze</div>
+    <div class="n" onclick="go('galaxy')"><span class="ic">🌌</span> Knowledge Galaxy</div>
+  </div>
+  <div class="nav-sec" style="margin-top:8px;">
+    <div class="nav-lbl">Study Modes</div>
+    <div class="n" onclick="go('flash')"><span class="ic">🃏</span> Flashcards <span class="nbadge nb-blue">12</span></div>
+    <div class="n" onclick="go('socratic')"><span class="ic">🏛️</span> Socratic Quiz</div>
+    <div class="n" onclick="go('podcast')"><span class="ic">🎙️</span> Study Podcast</div>
+  </div>
+  <div class="nav-sec" style="margin-top:8px;">
+    <div class="nav-lbl">Intelligence</div>
+    <div class="n" onclick="go('fsrs')"><span class="ic">🧬</span> Memory Engine <span class="nbadge nb-red">BLITZ</span></div>
+    <div class="n" onclick="go('analytics')"><span class="ic">📊</span> Cognitive Analytics</div>
+  </div>
+  <div class="sb-foot">
+    <div style="font-size:9px;text-transform:uppercase;letter-spacing:2px;color:var(--text3);margin-bottom:8px;">Active Persona</div>
+    <div class="pers-pill" onclick="openModal('personaModal')">
+      <div class="pers-avatar pa-mot" id="sbPersonaAv">🚀</div>
+      <div>
+        <div class="pers-name" id="sbPersonaName">The Motivator</div>
+        <div class="pers-tag">Tap to switch persona</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <button class="btn btn-sec btn-sm" onclick="toggleSb()" style="display:none;" id="menuBtn">☰</button>
+    <span class="tb-title" id="tbTitle">Dashboard</span>
+    <img src="https://agent.creao.ai/api/files/download?key=workspaces/mDO3GExtMJSu9kMlSFvZ1N9o07D39DSv/225ab20c-b0ee-4037-a624-7e045da50167/uploads/image_73a959eb.png" style="width:26px;height:26px;object-fit:contain;filter:invert(1) brightness(2);opacity:.4;"/>
+    <button class="btn btn-deep btn-sm" onclick="enterDeepWork()">🎯 Deep Work</button>
+    <button class="btn btn-glow btn-sm" onclick="openModal('pomoModal')">🍅 Pomodoro</button>
+    <button class="btn btn-sec btn-sm" onclick="openModal('personaModal')">🎭 Persona</button>
+  </div>
+  <div class="content">
+
+    <!-- ═══════════ DASHBOARD ═══════════ -->
+    <div class="view on" id="view-dash">
+      <!-- Welcome empty state -->
+      <div class="g-card" style="text-align:center;padding:48px 24px;margin-bottom:14px;">
+        <img src="https://agent.creao.ai/api/files/download?key=workspaces/mDO3GExtMJSu9kMlSFvZ1N9o07D39DSv/225ab20c-b0ee-4037-a624-7e045da50167/uploads/image_73a959eb.png" style="width:68px;height:68px;object-fit:contain;filter:invert(1) brightness(2);opacity:.6;margin-bottom:18px;"/>
+        <h1 style="font-size:26px;font-weight:900;margin-bottom:10px;background:linear-gradient(135deg,#fff,var(--cobalt2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Welcome to MindVault</h1>
+        <p style="font-size:14px;color:var(--text2);max-width:460px;margin:0 auto 22px;line-height:1.6;">Your AI-powered learning workspace. Upload a PDF, lecture slide, or photo of handwritten notes — MindVault builds your personalised study system automatically.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-glow" onclick="go('upload')">📡 Upload a Document</button>
+          <button class="btn btn-sec" onclick="go('galaxy')">🌌 Knowledge Galaxy</button>
+          <button class="btn btn-sec" onclick="openModal('pomoModal')">🍅 Start Pomodoro</button>
+        </div>
+      </div>
+      <!-- Row 1: Stats (empty) -->
+      <div class="bento bento-3" style="margin-bottom:14px;">
+        <div class="g-card" style="text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:130px;">
+          <div style="font-size:32px;opacity:.2;margin-bottom:8px;">📊</div>
+          <div class="card-tag">Predicted Grade</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:4px;">Upload a document to begin</div>
+        </div>
+        <div class="g-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+          <div class="card-tag" style="text-align:center;">Brain Power</div>
+          <div class="brain-wrap">
+            <svg class="brain-svg" width="120" height="120" viewBox="0 0 120 120">
+              <circle class="brain-bg" cx="60" cy="60" r="52"/>
+              <circle class="brain-arc" id="brainArc" cx="60" cy="60" r="52" stroke="#4a5568" stroke-dasharray="326.7" stroke-dashoffset="0"/>
+            </svg>
+            <div class="brain-center"><div class="brain-pct" id="brainPct" style="color:var(--text3);">—</div><div class="brain-lbl">Focus</div></div>
+          </div>
+          <div style="font-size:11px;color:var(--text3);text-align:center;margin-top:6px;" id="brainMsg">Start a session to track</div>
+        </div>
+        <div class="g-card" style="text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:130px;">
+          <div style="font-size:32px;opacity:.2;margin-bottom:8px;">🔥</div>
+          <div class="card-tag">Streak & Goals</div>
+          <div style="font-size:12px;color:var(--text3);margin-bottom:12px;">No sessions yet</div>
+          <button class="btn btn-sec btn-sm" onclick="openModal('calModal')">Set Exam Date</button>
+        </div>
+      </div>
+
+      <!-- Row 2: Galaxy + FSRS empty -->
+      <div class="bento bento-21" style="margin-bottom:14px;">
+        <div class="g-card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <span style="font-size:16px;">🌌</span>
+            <div><div class="card-title">Knowledge Galaxy</div><div class="card-sub">Nodes appear after uploading a document</div></div>
+            <button class="btn btn-sec btn-sm" style="margin-left:auto;" onclick="go('galaxy')">Expand →</button>
+          </div>
+          <canvas id="miniGalaxy" style="width:100%;height:200px;border-radius:var(--rs);background:#050709;display:block;"></canvas>
+        </div>
+        <div class="g-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:240px;">
+          <div style="font-size:36px;opacity:.2;margin-bottom:12px;">🧬</div>
+          <div style="font-size:13px;font-weight:700;margin-bottom:6px;">FSRS Queue Empty</div>
+          <div style="font-size:12px;color:var(--text3);margin-bottom:16px;">Upload content to populate your spaced repetition review queue.</div>
+          <button class="btn btn-pri btn-sm" onclick="go('upload')">📡 Upload Now</button>
+        </div>
+      </div>
+      <!-- Row 3: Dep map empty -->
+      <div class="bento bento-12">
+        <div class="g-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:160px;">
+          <div style="font-size:32px;opacity:.2;margin-bottom:10px;">📅</div>
+          <div class="card-tag">FSRS Schedule</div>
+          <div style="font-size:12px;color:var(--text3);">No reviews scheduled yet</div>
+        </div>
+        <div class="g-card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <span style="font-size:16px;">🗺️</span>
+            <div><div class="card-title">Concept Dependency Map</div><div class="card-sub">Upload a document to see your learning path</div></div>
+          </div>
+          <div style="text-align:center;padding:24px 0;">
+            <div style="font-size:32px;opacity:.2;margin-bottom:10px;">🗺️</div>
+            <div style="font-size:12px;color:var(--text3);margin-bottom:14px;">Your prerequisites → core → advanced path will be mapped here after analysis.</div>
+            <button class="btn btn-pri btn-sm" onclick="go('upload')">📡 Upload to Generate Map</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ UPLOAD ═══════════ -->
+    <div class="view" id="view-upload">
+      <div style="max-width:700px;margin:0 auto;">
+        <div style="text-align:center;padding:20px 0 28px;">
+          <div style="font-size:42px;margin-bottom:12px;">📡</div>
+          <h1 style="font-size:26px;font-weight:900;margin-bottom:8px;">Multi-Modal Document Analysis</h1>
+          <p style="font-size:14px;color:var(--text2);">Upload anything. Lumina 2.0 builds a Concept Dependency Map and learning path automatically.</p>
+        </div>
+        <div class="up-zone" id="upZone" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleDrop(event)">
+          <input type="file" accept=".pdf,.jpg,.jpeg,.png,.pptx" onchange="handleFile(event)"/>
+          <div class="up-icon">📂</div>
+          <div style="font-size:16px;font-weight:700;margin-bottom:6px;">Drop files here</div>
+          <div style="font-size:12px;color:var(--text2);margin-bottom:14px;">PDF, PPTX, JPG/PNG (handwritten notes supported)</div>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <span class="chip" style="color:#f48fb1;border-color:rgba(244,143,177,.3);">📄 PDF</span>
+            <span class="chip" style="color:#80cbc4;border-color:rgba(128,203,196,.3);">📸 Handwritten</span>
+            <span class="chip" style="color:var(--cobalt2);border-color:rgba(26,111,216,.3);">📊 PPTX</span>
+            <span class="chip" style="color:var(--purple);border-color:rgba(189,147,249,.3);">🔗 URL</span>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text3);margin:14px 0;">
+          <div style="flex:1;height:1px;background:var(--border);"></div> or paste URL <div style="flex:1;height:1px;background:var(--border);"></div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="urlIn" placeholder="https://arxiv.org/abs/..." style="flex:1;background:var(--glass);border:1px solid var(--border);border-radius:var(--rs);padding:10px 14px;color:var(--text);font-size:13px;outline:none;" onfocus="this.style.borderColor='var(--cobalt2)'" onblur="this.style.borderColor='var(--border)'"/>
+          <button class="btn btn-pri" onclick="startProcess('Web Article')">Analyze →</button>
+        </div>
+
+        <!-- PROCESS STEPS -->
+        <div id="processBox" style="display:none;margin-top:20px;" class="g-card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+            <span class="pulse" style="font-size:22px;">🤖</span>
+            <div>
+              <div style="font-size:14px;font-weight:700;">Claude 4.7 Opus — Document Analysis</div>
+              <div style="font-size:11px;color:var(--text3);" id="processStatus">Initializing…</div>
+            </div>
+          </div>
+          <div class="ps-list" id="psList">
+            <div class="ps wait"><div class="ps-dot">1</div>OCR & Text Extraction</div>
+            <div class="ps wait"><div class="ps-dot">2</div>Semantic Chunking</div>
+            <div class="ps wait"><div class="ps-dot">3</div>Concept Graph Construction</div>
+            <div class="ps wait"><div class="ps-dot">4</div>Prerequisite Detection (Dependency Map)</div>
+            <div class="ps wait"><div class="ps-dot">5</div>FSRS Card Generation (47 cards)</div>
+            <div class="ps wait"><div class="ps-dot">6</div>Knowledge Galaxy Node Placement</div>
+          </div>
+        </div>
+
+        <!-- RESULT: DEP MAP -->
+        <div id="depResult" style="display:none;margin-top:20px;" class="g-card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+            <span style="font-size:22px;">✅</span>
+            <div><div style="font-size:14px;font-weight:700;">Analysis Complete — Machine Learning</div><div style="font-size:11px;color:var(--text3);">47 concepts · 3 tiers · Source-grounded</div></div>
+          </div>
+          <div class="dep-map" style="margin:0;">
+            <div class="dep-row">
+              <div class="dep-col dep-pre"><div class="dep-label">📐 Prerequisites (Learn First)</div>
+                <div class="dep-node pre">Linear Algebra</div><div class="dep-node pre">Calculus</div><div class="dep-node pre">Probability</div></div>
+              <div class="dep-connector">→</div>
+              <div class="dep-col dep-core"><div class="dep-label">⚙️ Core Concepts</div>
+                <div class="dep-node core">Supervised Learning</div><div class="dep-node core">Gradient Descent</div><div class="dep-node core">Model Evaluation</div></div>
+              <div class="dep-connector">→</div>
+              <div class="dep-col dep-adv"><div class="dep-label">🚀 Advanced (After Core)</div>
+                <div class="dep-node adv">Neural Networks</div><div class="dep-node adv">Transformers</div><div class="dep-node adv">RLHF</div></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;">
+            <button class="btn btn-glow" onclick="go('flash')">🃏 Start Flashcards</button>
+            <button class="btn btn-pri" onclick="go('socratic')">🏛️ Socratic Quiz</button>
+            <button class="btn btn-sec" onclick="go('galaxy')">🌌 View Galaxy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ KNOWLEDGE GALAXY ═══════════ -->
+    <div class="view" id="view-galaxy">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+        <div><div style="font-size:17px;font-weight:800;">🌌 Knowledge Galaxy</div><div style="font-size:12px;color:var(--text2);">Drag to orbit · Scroll to zoom · Click node to study</div></div>
+        <div style="margin-left:auto;display:flex;gap:8px;">
+          <button class="btn btn-sec btn-sm" onclick="resetGalaxy()">↺ Reset</button>
+          <button class="btn btn-pri btn-sm" onclick="showToast('📥 Galaxy exported as SVG!','success')">Export</button>
+        </div>
+      </div>
+      <canvas id="galaxyCanvas" height="500"></canvas>
+      <div class="galaxy-legend">
+        <div class="gleg"><div class="gleg-dot" style="background:var(--green);box-shadow:0 0 6px var(--green);"></div>Mastered</div>
+        <div class="gleg"><div class="gleg-dot" style="background:var(--amber);box-shadow:0 0 6px var(--amber);"></div>In Progress</div>
+        <div class="gleg"><div class="gleg-dot" style="background:var(--red);box-shadow:0 0 6px var(--red);"></div>Weak / Overdue</div>
+        <div class="gleg"><div class="gleg-dot" style="background:#334;"></div>Not Started</div>
+        <div class="gleg"><div class="gleg-dot" style="background:var(--cobalt2);"></div>Prerequisites</div>
+      </div>
+    </div>
+
+    <!-- ═══════════ FLASHCARDS ═══════════ -->
+    <div class="view" id="view-flash">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <span style="font-size:14px;font-weight:700;">🃏 Flashcard Deck</span>
+        <span style="font-size:12px;color:var(--text2);margin-left:auto;" id="fcMeta">1 / 12</span>
+      </div>
+      <div style="height:4px;background:var(--glass);border-radius:2px;overflow:hidden;margin-bottom:20px;"><div id="fcBar" style="height:100%;width:8%;background:linear-gradient(90deg,var(--cobalt),var(--cobalt2));border-radius:2px;transition:width .4s;"></div></div>
+      <!-- Persona Response Banner -->
+      <div id="personaBanner" style="display:none;padding:12px 16px;border-radius:var(--rs);margin-bottom:16px;font-size:13px;line-height:1.6;"></div>
+      <!-- Flashcard 3D -->
+      <div class="fc-3d">
+        <div class="fc-inner" id="fcInner" onclick="flipFC()">
+          <div class="fc-side fc-front"><div style="font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--cobalt2);margin-bottom:10px;font-weight:700;">Concept Card</div><div class="fc-q" id="fcQ">What is Supervised Learning?</div><div style="font-size:11px;color:var(--text3);margin-top:14px;">👆 Tap to reveal answer</div></div>
+          <div class="fc-side fc-back"><div style="font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--green);margin-bottom:10px;font-weight:700;">Answer</div><div class="fc-a" id="fcA">A type of machine learning where an algorithm learns from labeled training data to make predictions on new, unseen data.</div></div>
+        </div>
+      </div>
+      <div class="swipe-row">
+        <div><div class="sw-btn no" onclick="fcSwipe('no')">✗</div><div style="font-size:9px;text-align:center;margin-top:4px;color:var(--text3);">Again</div></div>
+        <div><div class="sw-btn qm" onclick="openTutor()">?</div><div style="font-size:9px;text-align:center;margin-top:4px;color:var(--text3);">ELI5</div></div>
+        <div><div class="sw-btn yes" onclick="fcSwipe('yes')">✓</div><div style="font-size:9px;text-align:center;margin-top:4px;color:var(--text3);">Got it</div></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:16px;">
+        <span class="pill pill-blue">🆕 New: 8</span>
+        <span class="pill pill-amber">🔄 Review: 3</span>
+        <span class="pill pill-green">✅ Mastered: 1</span>
+      </div>
+    </div>
+
+    <!-- ═══════════ SOCRATIC QUIZ ═══════════ -->
+    <div class="view" id="view-socratic">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <span style="font-size:17px;font-weight:800;">🏛️ Socratic Dialogue Quiz</span>
+        <span class="pill pill-blue" style="margin-left:auto;">Q <span id="sqNum">1</span> of 5</span>
+      </div>
+      <div class="g-card" style="min-height:400px;display:flex;flex-direction:column;">
+        <div class="chat-area" id="socChat">
+          <div class="soc-bubble soc-ai" id="socQ"></div>
+        </div>
+        <div id="socOptArea" class="soc-opts"></div>
+        <div style="margin-top:auto;padding-top:16px;">
+          <div style="font-size:11px;color:var(--text3);margin-bottom:8px;">💬 Or type your reasoning:</div>
+          <div class="soc-input-row">
+            <input class="soc-input" id="socFreeInput" placeholder="Explain your thinking…" onkeydown="if(event.key==='Enter')socSubmitFree()"/>
+            <button class="btn btn-pri btn-sm" onclick="socSubmitFree()">Send →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ PODCAST ═══════════ -->
+    <div class="view" id="view-podcast">
+      <div style="max-width:600px;margin:0 auto;">
+        <div style="text-align:center;padding:16px 0 24px;">
+          <div style="font-size:40px;margin-bottom:10px;">🎙️</div>
+          <h2 style="font-size:22px;font-weight:900;margin-bottom:6px;">Study Podcast</h2>
+          <p style="font-size:13px;color:var(--text2);">Lumina converts your notes into a 5-minute AI podcast with two hosts discussing your material.</p>
+        </div>
+        <div class="g-card" id="podPlayer">
+          <div style="display:flex;align-items:center;gap:12px;padding:0 4px 12px;border-bottom:1px solid var(--border);">
+            <div style="font-size:28px;">📻</div>
+            <div><div style="font-size:15px;font-weight:700;" id="podTitle">Machine Learning Deep Dive</div><div style="font-size:11px;color:var(--text3);">AI Generated · 5 min · 47 concepts covered</div></div>
+          </div>
+          <!-- Hosts -->
+          <div style="margin-top:14px;">
+            <div class="pod-host ph-a"><div class="ph-av">🤖</div><div><div style="font-size:13px;font-weight:700;">Alex AI</div><div style="font-size:11px;color:var(--cobalt2);">Lead explainer</div></div></div>
+            <div class="pod-host ph-b"><div class="ph-av">🎓</div><div><div style="font-size:13px;font-weight:700;">Prof. Mia</div><div style="font-size:11px;color:var(--purple);">Academic context</div></div></div>
+          </div>
+          <!-- Waveform -->
+          <div class="pod-wave" id="podWave" style="display:none;">
+            <div class="pod-bar" style="animation-delay:0s;"></div><div class="pod-bar" style="animation-delay:.1s;"></div><div class="pod-bar" style="animation-delay:.2s;"></div><div class="pod-bar" style="animation-delay:.3s;"></div><div class="pod-bar" style="animation-delay:.4s;"></div><div class="pod-bar" style="animation-delay:.5s;"></div><div class="pod-bar" style="animation-delay:.15s;"></div><div class="pod-bar" style="animation-delay:.25s;"></div><div class="pod-bar" style="animation-delay:.35s;"></div><div class="pod-bar" style="animation-delay:.45s;"></div>
+          </div>
+          <!-- Transcript -->
+          <div class="pod-transcript" id="podScript" style="margin-top:14px;">
+            <span style="color:var(--cobalt2);font-weight:700;">[Alex]</span> Welcome to today's Lumina Study session. We're diving deep into Machine Learning fundamentals.<br><br>
+            <span style="color:var(--purple);font-weight:700;">[Mia]</span> That's right! And the best place to start is understanding the core paradigm — supervised learning. Think of it as teaching a child by showing them examples...<br><br>
+            <span style="color:var(--cobalt2);font-weight:700;">[Alex]</span> Exactly! So the model sees thousands of labeled examples — here's a dog, here's a cat — and learns the mapping function between inputs and outputs.<br><br>
+            <span style="color:var(--purple);font-weight:700;">[Mia]</span> Mathematically, we're minimizing a loss function L(h(x;θ), y) over our training set. The gradient descent algorithm then adjusts θ to find the optimal parameters...
+          </div>
+          <!-- Controls -->
+          <div class="pod-controls">
+            <button class="btn btn-sec btn-sm" onclick="podSeek(-10)">⏮ 10s</button>
+            <button class="btn btn-glow" id="podPlayBtn" onclick="togglePodcast()" style="width:48px;height:48px;border-radius:50%;padding:0;justify-content:center;font-size:20px;">▶</button>
+            <button class="btn btn-sec btn-sm" onclick="podSeek(10)">10s ⏭</button>
+            <div class="pod-prog" onclick="podClick(event)"><div class="pod-prog-fill" id="podFill" style="width:0%;"></div></div>
+            <span style="font-size:11px;color:var(--text3);white-space:nowrap;" id="podTime">0:00 / 5:00</span>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:8px;">
+            <button class="btn btn-pri" style="flex:1;" onclick="generatePodcast()">✨ Generate New Episode</button>
+            <button class="btn btn-sec" onclick="showToast('📥 Podcast saved as MP3!','success')">💾 Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ FSRS ENGINE ═══════════ -->
+    <div class="view" id="view-fsrs">
+      <div style="margin-bottom:18px;"><div style="font-size:17px;font-weight:800;">🧬 FSRS Memory Engine</div><div style="font-size:12px;color:var(--text2);margin-top:2px;">Free Spaced Repetition Scheduler with real-time memory decay tracking</div></div>
+      <div class="bento bento-2" style="margin-bottom:14px;">
+        <div class="g-card blitz-card">
+          <div style="margin-bottom:10px;"><span class="blitz-badge">⚡ HIGH-PRIORITY BLITZ</span></div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:4px;">3-Day Miss Detected</div>
+          <div style="font-size:12px;color:var(--text2);margin-bottom:12px;">AI has compressed 47 overdue reviews into a focused 25-minute catch-up session sorted by decay urgency.</div>
+          <div style="font-size:11px;color:var(--text3);margin-bottom:8px;">DECAY LEVELS — sorted by urgency</div>
+          <div id="fsrsDecayList"></div>
+          <button class="btn btn-pri" style="width:100%;margin-top:12px;" onclick="go('flash');showToast('⚡ Blitz: 25 priority cards loaded!','warn')">⚡ Start 25-Min Blitz</button>
+        </div>
+        <div class="g-card">
+          <div class="card-title" style="margin-bottom:14px;">📅 FSRS Review Schedule</div>
+          <div style="display:flex;flex-direction:column;gap:8px;" id="fsrsSchedule"></div>
+        </div>
+      </div>
+      <div class="g-card">
+        <div class="card-title" style="margin-bottom:4px;">SM-2 vs FSRS — Retention Comparison</div>
+        <div style="font-size:12px;color:var(--text2);margin-bottom:16px;">Your recall probability over time (based on session data)</div>
+        <div style="display:flex;flex-direction:column;gap:10px;" id="retentionBars"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════ ANALYTICS ═══════════ -->
+    <div class="view" id="view-analytics">
+      <div style="margin-bottom:18px;"><div style="font-size:17px;font-weight:800;">📊 Cognitive Analytics</div></div>
+      <div class="bento bento-3" style="margin-bottom:14px;">
+        <div class="g-card" style="text-align:center;">
+          <div class="card-tag">Predicted Exam Grade</div>
+          <div class="pred-val" style="font-size:52px;">88%</div>
+          <div class="ci-text">± 4% confidence interval</div>
+          <div class="progress-sm" style="margin-top:12px;"><div class="progress-sm-fill" style="width:88%;"></div></div>
+          <div class="tag-row" style="justify-content:center;margin-top:10px;"><span class="pill pill-green">B+ Trajectory</span></div>
+        </div>
+        <div class="g-card" style="text-align:center;">
+          <div class="card-tag">Cognitive Load</div>
+          <div class="brain-wrap"><svg class="brain-svg" width="120" height="120" viewBox="0 0 120 120"><circle class="brain-bg" cx="60" cy="60" r="52"/><circle class="brain-arc" cx="60" cy="60" r="52" stroke="#00f587" stroke-dasharray="326.7" stroke-dashoffset="82"/></svg><div class="brain-center"><div class="brain-pct" style="color:var(--green);">75%</div><div class="brain-lbl">Focus</div></div></div>
+          <div style="font-size:11px;color:var(--text2);margin-top:6px;">🟢 Peak learning zone</div>
+        </div>
+        <div class="g-card">
+          <div class="card-tag">Session Stats</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div><div style="font-size:11px;color:var(--text3);">Avg. Response Time</div><div style="font-size:24px;font-weight:800;color:var(--cobalt2);">3.2s</div></div>
+            <div><div style="font-size:11px;color:var(--text3);">Accuracy (last 7 days)</div><div style="font-size:24px;font-weight:800;color:var(--green);">78%</div></div>
+            <div><div style="font-size:11px;color:var(--text3);">Cards Mastered</div><div style="font-size:24px;font-weight:800;color:var(--purple);">43</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="bento bento-2">
+        <div class="g-card">
+          <div class="card-title" style="margin-bottom:14px;">📈 Weekly Score Trend</div>
+          <div style="display:flex;align-items:flex-end;gap:6px;height:100px;">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;"><div style="background:var(--cobalt);width:100%;border-radius:3px 3px 0 0;opacity:.5;" class="weekly-bar" data-h="62"></div><div style="font-size:9px;color:var(--text3);">M</div></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;"><div style="background:var(--cobalt);width:100%;border-radius:3px 3px 0 0;opacity:.6;" class="weekly-bar" data-h="70"></div><div style="font-size:9px;color:var(--text3);">T</div></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;"><div style="background:var(--cobalt);width:100%;border-radius:3px 3px 0 0;opacity:.75;" class="weekly-bar" data-h="65"></div><div style="font-size:9px;color:var(--text3);">W</div></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;"><div style="background:var(--cobalt);width:100%;border-radius:3px 3px 0 0;opacity:.4;" class="weekly-bar" data-h="50"></div><div style="font-size:9px;color:var(--text3);">T</div></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;"><div style="background:var(--cobalt);width:100%;border-radius:3px 3px 0 0;box-shadow:0 0 10px rgba(0,71,171,.5);" class="weekly-bar" data-h="88"></div><div style="font-size:9px;color:var(--cobalt2);font-weight:700;">F</div></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;"><div style="background:var(--cobalt);width:100%;border-radius:3px 3px 0 0;opacity:.7;" class="weekly-bar" data-h="78"></div><div style="font-size:9px;color:var(--text3);">S</div></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;"><div style="background:var(--cobalt);width:100%;border-radius:3px 3px 0 0;opacity:.65;" class="weekly-bar" data-h="74"></div><div style="font-size:9px;color:var(--text3);">S</div></div>
+          </div>
+        </div>
+        <div class="g-card">
+          <div class="card-title" style="margin-bottom:14px;">🧠 Knowledge Coverage</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>Supervised Learning</span><span style="color:var(--green);">91%</span></div><div class="progress-sm"><div class="progress-sm-fill" style="width:91%;background:var(--green);"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>Neural Networks</span><span style="color:var(--amber);">54%</span></div><div class="progress-sm"><div class="progress-sm-fill" style="width:54%;background:var(--amber);"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>Transformers</span><span style="color:var(--red);">28%</span></div><div class="progress-sm"><div class="progress-sm-fill" style="width:28%;background:var(--red);"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>Model Evaluation</span><span style="color:var(--cobalt2);">76%</span></div><div class="progress-sm"><div class="progress-sm-fill" style="width:76%;"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- ═══════════ MODALS ═══════════ -->
+
+<!-- PERSONA MODAL -->
+<div class="mo" id="personaModal">
+  <div class="mo-box">
+    <div class="mo-head"><span style="font-size:20px;">🎭</span><span class="mo-title">Choose AI Tutor Persona</span><button class="mo-close" onclick="closeModal('personaModal')">✕</button></div>
+    <div class="mo-body">
+      <div style="font-size:13px;color:var(--text2);margin-bottom:16px;">Your chosen persona shapes all quiz feedback, flashcard hints, and tutoring explanations.</div>
+      <div class="persona-grid">
+        <div class="persona-card pc-mot sel" id="pc-mot" onclick="selectPersona('motivator',this)">
+          <div class="pc-icon">🚀</div><div class="pc-name">The Motivator</div>
+          <div class="pc-desc">High energy, gamified language, emojis everywhere. Celebrates every win! 🎉</div>
+          <div style="margin-top:10px;"><span class="pill pill-amber">Energetic</span></div>
+        </div>
+        <div class="persona-card pc-aca" id="pc-aca" onclick="selectPersona('academic',this)">
+          <div class="pc-icon">🎓</div><div class="pc-name">The Academic</div>
+          <div class="pc-desc">Formal, precise, cites directly from your uploaded document for every answer.</div>
+          <div style="margin-top:10px;"><span class="pill pill-blue">Rigorous</span></div>
+        </div>
+        <div class="persona-card pc-sar" id="pc-sar" onclick="selectPersona('sarcastic',this)">
+          <div class="pc-icon">😏</div><div class="pc-name">The Sarcastic Critic</div>
+          <div class="pc-desc">Dry wit, roasts your mistakes gently. High-engagement "vibe" studying. 💀</div>
+          <div style="margin-top:10px;"><span class="pill pill-purple">Chaotic</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="mo-foot">
+      <button class="btn btn-sec" style="flex:1;" onclick="closeModal('personaModal')">Cancel</button>
+      <button class="btn btn-pri" style="flex:1;" onclick="applyPersona()">✅ Apply Persona</button>
+    </div>
+  </div>
+</div>
+
+<!-- AI TUTOR MODAL -->
+<div class="mo" id="tutorModal">
+  <div class="mo-box">
+    <div class="mo-head"><span style="font-size:20px;">🤖</span><span class="mo-title">AI Tutor — <span id="tutorPersonaLabel">The Motivator</span></span><button class="mo-close" onclick="closeModal('tutorModal')">✕</button></div>
+    <div class="mo-body">
+      <div style="font-size:11px;color:var(--text3);margin-bottom:10px;">Topic: <span style="color:var(--text);font-weight:600;" id="tutorTopic">Supervised Learning</span></div>
+      <div style="display:flex;gap:8px;margin-bottom:14px;" id="toneBtns">
+        <button class="btn btn-pri btn-sm" onclick="switchTone('eli5',this)">🧒 ELI5</button>
+        <button class="btn btn-sec btn-sm" onclick="switchTone('deep',this)">🔬 Deep Dive</button>
+        <button class="btn btn-sec btn-sm" onclick="switchTone('analogy',this)">🎭 Analogy</button>
+      </div>
+      <div id="tutorResp" style="background:var(--cobalt3);border:1px solid rgba(0,71,171,.25);border-radius:var(--rs);padding:16px;font-size:13px;line-height:1.7;min-height:80px;"></div>
+    </div>
+    <div class="mo-foot">
+      <button class="btn btn-sec" style="flex:1;" onclick="closeModal('tutorModal')">Close</button>
+      <button class="btn btn-pri" style="flex:1;" onclick="showToast('📋 Saved to notes!','success')">📋 Save to Notes</button>
+    </div>
+  </div>
+</div>
+
+<!-- POMODORO MODAL -->
+<div class="mo" id="pomoModal">
+  <div class="mo-box" style="max-width:400px;">
+    <div class="mo-head"><span style="font-size:20px;">🍅</span><span class="mo-title">Pomodoro Focus Timer</span><button class="mo-close" onclick="closeModal('pomoModal')">✕</button></div>
+    <div class="mo-body" style="text-align:center;">
+      <div style="display:flex;justify-content:center;gap:0;margin-bottom:14px;">
+        <button class="btn btn-sec btn-sm" id="pt25" onclick="setPomoTime(25)" style="border-radius:var(--rs) 0 0 var(--rs);">25 min</button>
+        <button class="btn btn-sec btn-sm" id="pt5" onclick="setPomoTime(5)" style="border-radius:0;">5 min 🍃</button>
+        <button class="btn btn-sec btn-sm" id="pt15" onclick="setPomoTime(15)" style="border-radius:0 var(--rs) var(--rs) 0;">15 min</button>
+      </div>
+      <div class="pomo-timer" id="pomoTimer">25:00</div>
+      <div class="pomo-msg" id="pomoMsg">Ready to focus? Start the timer!</div>
+      <div style="display:flex;gap:10px;justify-content:center;">
+        <button class="btn btn-glow" id="pomoStartBtn" onclick="togglePomo()">▶ Start</button>
+        <button class="btn btn-sec" onclick="resetPomo()">↺ Reset</button>
+      </div>
+      <!-- Lo-Fi Toggle -->
+      <div style="margin-top:20px;padding:14px;background:rgba(189,147,249,.06);border:1px solid rgba(189,147,249,.2);border-radius:var(--rs);">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <span style="font-size:13px;font-weight:600;color:var(--purple);">🎵 Lo-Fi Focus Beats</span>
+          <button class="btn btn-sec btn-sm" id="lofiBtn" onclick="toggleLofi()">▶ Play</button>
+        </div>
+        <div class="lofi-eq" id="lofiEq" style="display:none;">
+          <div class="leq" style="height:8px;animation:wave .8s ease-in-out infinite;"></div>
+          <div class="leq" style="height:16px;animation:wave .8s ease-in-out .1s infinite;"></div>
+          <div class="leq" style="height:12px;animation:wave .8s ease-in-out .2s infinite;"></div>
+          <div class="leq" style="height:20px;animation:wave .8s ease-in-out .3s infinite;"></div>
+          <div class="leq" style="height:10px;animation:wave .8s ease-in-out .4s infinite;"></div>
+          <div class="leq" style="height:16px;animation:wave .8s ease-in-out .5s infinite;"></div>
+          <div class="leq" style="height:8px;animation:wave .8s ease-in-out .6s infinite;"></div>
+        </div>
+        <div style="font-size:11px;color:var(--text3);" id="lofiStatus">440Hz ambient focus frequency</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DEEP WORK OVERLAY -->
+<div class="deep-overlay" id="deepOverlay">
+  <div class="deep-content">
+    <div style="font-size:64px;margin-bottom:16px;">🎯</div>
+    <div class="deep-title">Deep Work Mode</div>
+    <div style="font-size:14px;color:var(--text2);margin-bottom:24px;">All distractions eliminated. Full-screen focus session active.</div>
+    <!-- Mini flashcard in deep mode -->
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:28px;margin-bottom:20px;min-height:120px;display:flex;align-items:center;justify-content:center;cursor:pointer;" id="deepFC" onclick="deepFlip()">
+      <div style="font-size:18px;font-weight:700;text-align:center;" id="deepFCText">What is Supervised Learning?</div>
+    </div>
+    <div class="deep-lofi" id="deepLofi">
+      <div class="deep-bar" style="height:6px;animation:wave .8s ease-in-out infinite;"></div>
+      <div class="deep-bar" style="height:12px;animation:wave .8s ease-in-out .1s infinite;"></div>
+      <div class="deep-bar" style="height:18px;animation:wave .8s ease-in-out .2s infinite;"></div>
+      <div class="deep-bar" style="height:10px;animation:wave .8s ease-in-out .3s infinite;"></div>
+      <div class="deep-bar" style="height:16px;animation:wave .8s ease-in-out .4s infinite;"></div>
+      <div class="deep-bar" style="height:8px;animation:wave .8s ease-in-out .5s infinite;"></div>
+    </div>
+    <div style="font-size:12px;color:var(--text3);margin-bottom:20px;margin-top:8px;">♫ Lo-Fi Focus Beats · Deep Work Session</div>
+    <div style="display:flex;gap:10px;justify-content:center;">
+      <button class="btn btn-sec" onclick="fcSwipe('no')" style="width:64px;height:64px;border-radius:50%;font-size:22px;padding:0;justify-content:center;color:var(--red);border-color:var(--red);">✗</button>
+      <button class="btn btn-sec" onclick="fcSwipe('yes')" style="width:64px;height:64px;border-radius:50%;font-size:22px;padding:0;justify-content:center;color:var(--green);border-color:var(--green);">✓</button>
+    </div>
+    <button class="btn btn-sec" style="margin-top:20px;" onclick="exitDeepWork()">✕ Exit Deep Work</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span id="toastIco">✅</span><span id="toastMsg">Done</span></div>
+<!-- CONFETTI -->
+<div class="cw" id="confWrap"></div>
+
+<script>
+// ════════════════════════════════════════
+// DATA
+// ════════════════════════════════════════
+const CARDS = [
+  {q:"What is Supervised Learning?",a:"A type of ML where an algorithm learns from labeled training data to predict on new, unseen data.",t:"Supervised Learning"},
+  {q:"Define Overfitting.",a:"When a model memorizes training data including noise, failing to generalize to new examples. Prevented via regularization, dropout, early stopping.",t:"Model Evaluation"},
+  {q:"What does gradient descent minimize?",a:"The loss function L(θ) by iteratively updating parameters in the direction of the negative gradient: θ = θ - α∇L(θ).",t:"Optimization"},
+  {q:"What is a CNN?",a:"Convolutional Neural Network — uses convolutional layers to detect local patterns in data (edges, textures) primarily for vision tasks.",t:"Deep Learning"},
+  {q:"Explain the Bias-Variance Tradeoff.",a:"High bias = underfitting (too simple). High variance = overfitting (too complex). Optimal models balance both for best generalization.",t:"Model Evaluation"},
+  {q:"What is Transfer Learning?",a:"Using a model pre-trained on a large dataset (e.g., ImageNet) as the starting point for a new task, reducing required data and training time.",t:"Deep Learning"},
+  {q:"Define Precision vs Recall.",a:"Precision=TP/(TP+FP): of predicted positives, how many are correct. Recall=TP/(TP+FN): of actual positives, how many were found.",t:"Metrics"},
+  {q:"What is K-Fold Cross Validation?",a:"Data is split into K equal parts. Model trains on K-1 folds, tests on the remaining fold, repeated K times. Results are averaged.",t:"Validation"},
+  {q:"What is the Attention Mechanism?",a:"Computes weighted importance of all input positions for each output position: Attention(Q,K,V) = softmax(QK^T/√d_k)V",t:"Transformers"},
+  {q:"Define Reinforcement Learning.",a:"An agent learns to maximize cumulative reward by interacting with an environment via trial and error, guided by a reward signal.",t:"RL"},
+  {q:"What is the FSRS algorithm?",a:"Free Spaced Repetition Scheduler — uses a memory decay model with stability (S) and difficulty (D) parameters to predict optimal review intervals.",t:"SRS"},
+  {q:"What is Regularization (L1 vs L2)?",a:"L1 (Lasso): adds Σ|wᵢ| — promotes sparsity. L2 (Ridge): adds Σwᵢ² — prevents large weights. Both penalize complexity.",t:"Optimization"},
+];
+
+const SOCRATIC_QS = [
+  {q:"Consider a neural network trained on cat vs. dog images. It gets 99% on training data but 60% on new photos. What might be happening?",
+   opts:["The model is amazing and highly accurate","The model is overfitting to the training set","The test photos have different lighting","The loss function is wrong"],
+   correct:1,
+   socratic_hint:"Interesting... so if 99% on training data but only 60% on test data — what does that tell you about what the model actually *learned*? Did it learn the concept of 'cat', or did it memorize specific training images?",
+   socratic_lead:"Think about it like memorizing answers vs understanding: which strategy fails on the exam?"},
+  {q:"You increase your model's learning rate significantly. Training loss drops faster at first. What risk does this introduce?",
+   opts:["Underfitting the training data","Faster convergence always","Overshooting the loss minimum — divergence","Reducing model complexity"],
+   correct:2,
+   socratic_hint:"If you're descending a hill and take *huge* steps, what might happen when you reach the valley?",
+   socratic_lead:"Imagine bouncing back and forth over the lowest point instead of settling into it. What does that look like for your loss curve?"},
+];
+
+const PERSONA_RESPONSES = {
+  motivator:{
+    correct:"🔥 YESSS! You absolutely NAILED it! That's what I'm talking about — you're on FIRE today! 🚀 Keep this energy going — you're literally 78% closer to that A+!",
+    wrong:"Hey hey hey, don't sweat it! 💪 Every mistake is just XP for your brain! You're leveling up RIGHT NOW. Let's figure this out together, champion!",
+    hint:"Ooh ooh — BIG BRAIN HINT incoming! 🧠✨ Think about it like this — what if I told you the answer was hiding in the question itself? 👀",
+  },
+  academic:{
+    correct:"Correct. As established in Section 3.2 of the uploaded material: 'The supervised learning paradigm defines a mapping h: X → Y minimized over the empirical distribution.' Your response aligns with this definition.",
+    wrong:"Incorrect. Per source document Section 4.1: the phenomenon you're observing is classified as *overfitting*, formally characterized by high variance and low bias in the bias-variance decomposition framework.",
+    hint:"I direct your attention to the relevant passage from your uploaded material: the loss function formulation is defined as the expected risk minimization problem over the hypothesis class ℋ.",
+  },
+  sarcastic:{
+    correct:"Oh wow, you got one right. Alert the Nobel committee. 😏 Don't worry, I'm sure the next question will bring you back down to earth.",
+    wrong:"Ah yes, the classic 'I'll just pick C' strategy. Bold choice. Truly a galaxy-brained move. Here, let me explain it in a way that might actually stick this time... 💀",
+    hint:"Right, because clearly reading the concept on the card twice wasn't enough. Fine, I'll hold your hand through this one... 🙄",
+  }
+};
+
+let currentPersona = 'motivator';
+let currentFC = 0;
+let fcFlipped = false;
+let currentSQ = 0;
+let sqAttempts = 0;
+let pomoInterval = null;
+let pomoRunning = false;
+let pomoSeconds = 25*60;
+let podInterval = null;
+let podRunning = false;
+let podSecs = 0;
+let lofiCtx = null;
+let lofiPlaying = false;
+let lofiNodes = [];
+let deepFCIndex = 0;
+let deepFlipped = false;
+let audioCtx = null;
+
+// ════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════
+function go(v){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.n').forEach(x=>x.classList.remove('on'));
+  const el=document.getElementById('view-'+v);
+  if(el) el.classList.add('on');
+  const titles={dash:'Dashboard',upload:'Upload & Analyze',galaxy:'Knowledge Galaxy',flash:'Flashcards',socratic:'Socratic Quiz',podcast:'Study Podcast',fsrs:'FSRS Memory Engine',analytics:'Cognitive Analytics'};
+  document.getElementById('tbTitle').textContent=titles[v]||v;
+  document.querySelectorAll('.n').forEach(n=>{if(n.textContent.toLowerCase().includes(v.substring(0,4)))n.classList.add('on');});
+  if(v==='galaxy')initGalaxy();
+  if(v==='flash')renderFC();
+  if(v==='socratic')initSocratic();
+  if(v==='fsrs')renderFSRS();
+  if(window.innerWidth<=768)document.getElementById('sb').classList.remove('mb-open');
+}
+
+function toggleSb(){document.getElementById('sb').classList.toggle('mb-open');}
+
+// ════════════════════════════════════════
+// FILE PROCESSING
+// ════════════════════════════════════════
+function handleFile(e){if(e.target.files[0])startProcess(e.target.files[0].name);}
+function handleDrop(e){e.preventDefault();document.getElementById('upZone').classList.remove('drag');if(e.dataTransfer.files[0])startProcess(e.dataTransfer.files[0].name);}
+
+function startProcess(name){
+  const box=document.getElementById('processBox');
+  const res=document.getElementById('depResult');
+  box.style.display='block'; res.style.display='none';
+  const steps=document.querySelectorAll('.ps');
+  steps.forEach(s=>{s.className='ps wait';s.querySelector('.ps-dot').textContent=s.querySelector('.ps-dot').textContent;});
+  let i=0;
+  const labels=['Extracting text content…','Semantic chunking complete','Concept graph ready','Dependency map built','47 FSRS cards generated','Galaxy nodes positioned'];
+  function advance(){
+    if(i>0)steps[i-1].className='ps done';
+    if(i<steps.length){
+      steps[i].className='ps active';
+      document.getElementById('processStatus').textContent=labels[i]||'Processing…';
+      i++; setTimeout(advance,700);
+    } else {
+      box.style.display='none'; res.style.display='block';
+      showToast('✅ Analysis complete — dependency map ready!','success');
+    }
+  }
+  advance();
+}
+
+// ════════════════════════════════════════
+// KNOWLEDGE GALAXY (Canvas)
+// ════════════════════════════════════════
+const NODES = [
+  {id:'la',label:'Linear Algebra',x:0,y:0,status:'mastered',tier:'pre',size:22},
+  {id:'calc',label:'Calculus',x:0,y:0,status:'mastered',tier:'pre',size:20},
+  {id:'prob',label:'Probability',x:0,y:0,status:'progress',tier:'pre',size:18},
+  {id:'sl',label:'Supervised\nLearning',x:0,y:0,status:'mastered',tier:'core',size:26},
+  {id:'gd',label:'Gradient\nDescent',x:0,y:0,status:'progress',tier:'core',size:24},
+  {id:'me',label:'Model\nEvaluation',x:0,y:0,status:'progress',tier:'core',size:22},
+  {id:'nn',label:'Neural\nNetworks',x:0,y:0,status:'weak',tier:'adv',size:28},
+  {id:'tf',label:'Transformers',x:0,y:0,status:'none',tier:'adv',size:26},
+  {id:'rl',label:'Reinforcement\nLearning',x:0,y:0,status:'none',tier:'adv',size:24},
+  {id:'cnn',label:'CNNs',x:0,y:0,status:'weak',tier:'adv',size:20},
+  {id:'svm',label:'SVM',x:0,y:0,status:'progress',tier:'core',size:18},
+  {id:'bayes',label:'Naive Bayes',x:0,y:0,status:'mastered',tier:'core',size:16},
+];
+const EDGES=[['la','sl'],['la','gd'],['calc','gd'],['prob','sl'],['prob','bayes'],['sl','nn'],['gd','nn'],['nn','tf'],['nn','cnn'],['me','sl'],['sl','svm'],['gd','sl'],['nn','rl']];
+const STATUS_COLOR={mastered:'#00f587',progress:'#ffb703',weak:'#ff4d6d',none:'#2a3050',pre:'#0047ab'};
+
+let gCanvas,gCtx,gAnimId,gOffX=0,gOffY=0,gScale=1,gDragging=false,gLast={x:0,y:0};
+
+function placeNodes(w,h){
+  const tiers={pre:[],core:[],adv:[]};
+  NODES.forEach(n=>tiers[n.tier].push(n));
+  const cols={pre:w*.2,core:w*.5,adv:w*.8};
+  Object.entries(tiers).forEach(([tier,nodes])=>{
+    const x=cols[tier];
+    nodes.forEach((n,i)=>{n.x=x;n.y=80+i*(h-120)/Math.max(nodes.length-1,1);});
+  });
+}
+
+function initGalaxy(){
+  gCanvas=document.getElementById('galaxyCanvas');
+  if(!gCanvas)return;
+  gCtx=gCanvas.getContext('2d');
+  resizeGalaxy();
+  if(!gAnimId)drawGalaxy();
+  gCanvas.onmousedown=e=>{gDragging=true;gLast={x:e.clientX,y:e.clientY};};
+  gCanvas.onmousemove=e=>{if(!gDragging)return;gOffX+=e.clientX-gLast.x;gOffY+=e.clientY-gLast.y;gLast={x:e.clientX,y:e.clientY};};
+  gCanvas.onmouseup=()=>gDragging=false;
+  gCanvas.onmouseleave=()=>gDragging=false;
+  gCanvas.onwheel=e=>{e.preventDefault();gScale=Math.max(.4,Math.min(2.5,gScale-(e.deltaY*0.001)));};
+  gCanvas.onclick=e=>{
+    const r=gCanvas.getBoundingClientRect();
+    const mx=(e.clientX-r.left-gOffX-gCanvas.width/2)/gScale;
+    const my=(e.clientY-r.top-gOffY-gCanvas.height/2)/gScale;
+    NODES.forEach(n=>{const d=Math.hypot(n.x-mx,n.y-my);if(d<n.size+8){showToast('📖 Opening: '+n.label.replace('\n',' '),'info');go('flash');}});
+  };
+  // Mini galaxy
+  drawMiniGalaxy();
+}
+
+function resizeGalaxy(){
+  const r=gCanvas.parentElement.getBoundingClientRect();
+  gCanvas.width=r.width||640;gCanvas.height=500;
+  placeNodes(gCanvas.width,gCanvas.height);
+}
+
+function drawGalaxy(){
+  if(!gCtx)return;
+  gAnimId=requestAnimationFrame(drawGalaxy);
+  const w=gCanvas.width,h=gCanvas.height;
+  gCtx.clearRect(0,0,w,h);
+  // bg
+  const bg=gCtx.createRadialGradient(w/2,h/2,0,w/2,h/2,w*.7);
+  bg.addColorStop(0,'#0a0d1f'); bg.addColorStop(1,'#050709');
+  gCtx.fillStyle=bg;gCtx.fillRect(0,0,w,h);
+  // stars
+  gCtx.save();
+  for(let i=0;i<80;i++){const x=(i*137.5)%w;const y=(i*97.3)%h;const a=.2+.3*Math.sin(Date.now()*.001+i);gCtx.globalAlpha=a;gCtx.fillStyle='#fff';gCtx.beginPath();gCtx.arc(x,y,Math.random()<.1?1.5:.5,0,Math.PI*2);gCtx.fill();}
+  gCtx.restore();
+  gCtx.save();
+  gCtx.translate(w/2+gOffX,h/2+gOffY);
+  gCtx.scale(gScale,gScale);
+  // edges
+  EDGES.forEach(([a,b])=>{
+    const na=NODES.find(x=>x.id===a),nb=NODES.find(x=>x.id===b);
+    if(!na||!nb)return;
+    const grad=gCtx.createLinearGradient(na.x,na.y,nb.x,nb.y);
+    grad.addColorStop(0,STATUS_COLOR[na.status]+'44');
+    grad.addColorStop(1,STATUS_COLOR[nb.status]+'44');
+    gCtx.strokeStyle=grad;gCtx.lineWidth=1.5;gCtx.setLineDash([4,8]);
+    gCtx.beginPath();gCtx.moveTo(na.x,na.y);gCtx.lineTo(nb.x,nb.y);gCtx.stroke();
+    gCtx.setLineDash([]);
+  });
+  // nodes
+  const t=Date.now()*.001;
+  NODES.forEach(n=>{
+    const col=STATUS_COLOR[n.status];
+    const pulse=n.status==='none'?0:3*Math.sin(t*1.5+n.x*.05);
+    // glow
+    if(n.status!=='none'){
+      const glow=gCtx.createRadialGradient(n.x,n.y,0,n.x,n.y,n.size*2.5+pulse);
+      glow.addColorStop(0,col+'55'); glow.addColorStop(1,'transparent');
+      gCtx.fillStyle=glow;gCtx.beginPath();gCtx.arc(n.x,n.y,n.size*2.5+pulse,0,Math.PI*2);gCtx.fill();
+    }
+    // circle
+    gCtx.fillStyle=STATUS_COLOR[n.status]+'22';
+    gCtx.strokeStyle=col;gCtx.lineWidth=2;
+    gCtx.beginPath();gCtx.arc(n.x,n.y,n.size+pulse,0,Math.PI*2);gCtx.fill();gCtx.stroke();
+    // label
+    gCtx.fillStyle=col;gCtx.font=`bold ${Math.max(9,n.size*.5)}px Segoe UI`;gCtx.textAlign='center';
+    const lines=n.label.split('\n');
+    lines.forEach((ln,i)=>gCtx.fillText(ln,n.x,n.y+(i-(lines.length-1)/2)*13+1));
+  });
+  gCtx.restore();
+}
+
+function resetGalaxy(){gOffX=0;gOffY=0;gScale=1;}
+
+function drawMiniGalaxy(){
+  const c=document.getElementById('miniGalaxy');
+  if(!c)return;
+  const ctx=c.getContext('2d');
+  const r=c.parentElement.getBoundingClientRect();
+  c.width=r.width||400;c.height=200;
+  placeNodes(c.width,c.height);
+  function frame(){
+    requestAnimationFrame(frame);
+    ctx.clearRect(0,0,c.width,c.height);
+    ctx.fillStyle='#050709';ctx.fillRect(0,0,c.width,c.height);
+    const t=Date.now()*.001;
+    EDGES.forEach(([a,b])=>{
+      const na=NODES.find(x=>x.id===a),nb=NODES.find(x=>x.id===b);
+      if(!na||!nb)return;
+      ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=1;ctx.setLineDash([3,6]);
+      ctx.beginPath();ctx.moveTo(na.x,na.y);ctx.lineTo(nb.x,nb.y);ctx.stroke();ctx.setLineDash([]);
+    });
+    NODES.forEach(n=>{
+      const col=STATUS_COLOR[n.status];const p=n.status==='none'?0:1.5*Math.sin(t*2+n.x*.1);
+      if(n.status!=='none'){
+        const g=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,n.size*.9+p);
+        g.addColorStop(0,col+'66');g.addColorStop(1,'transparent');
+        ctx.fillStyle=g;ctx.beginPath();ctx.arc(n.x,n.y,n.size*.9+p,0,Math.PI*2);ctx.fill();
+      }
+      ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.fillStyle=col+'22';
+      ctx.beginPath();ctx.arc(n.x,n.y,(n.size*.65)+p,0,Math.PI*2);ctx.fill();ctx.stroke();
+    });
+  }
+  frame();
+}
+
+// ════════════════════════════════════════
+// FLASHCARDS
+// ════════════════════════════════════════
+function renderFC(){
+  const c=CARDS[currentFC];
+  document.getElementById('fcQ').textContent=c.q;
+  document.getElementById('fcA').textContent=c.a;
+  document.getElementById('fcMeta').textContent=(currentFC+1)+' / '+CARDS.length;
+  document.getElementById('fcBar').style.width=((currentFC+1)/CARDS.length*100)+'%';
+  document.getElementById('fcInner').classList.remove('flip');
+  document.getElementById('personaBanner').style.display='none';
+  fcFlipped=false;
+}
+
+function flipFC(){
+  document.getElementById('fcInner').classList.toggle('flip');
+  fcFlipped=!fcFlipped;
+  if(fcFlipped){
+    const pb=document.getElementById('personaBanner');
+    pb.style.display='block';
+    showPersonaBanner('neutral');
+  }
+}
+
+function showPersonaBanner(type){
+  const pb=document.getElementById('personaBanner');
+  const msg=PERSONA_RESPONSES[currentPersona];
+  const styles={motivator:'background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.25);',academic:'background:rgba(0,71,171,.1);border:1px solid rgba(0,71,171,.25);',sarcastic:'background:rgba(189,147,249,.1);border:1px solid rgba(189,147,249,.25);'};
+  pb.style.cssText+=styles[currentPersona]||'';
+  const avatars={motivator:'🚀',academic:'🎓',sarcastic:'😏'};
+  pb.innerHTML=`<span style="font-weight:700;">${avatars[currentPersona]} ${currentPersona.charAt(0).toUpperCase()+currentPersona.slice(1)}:</span> ${type==='correct'?msg.correct:type==='wrong'?msg.wrong:msg.hint}`;
+}
+
+function fcSwipe(dir){
+  const el=document.getElementById('fcInner');
+  el.style.transition='transform .35s ease, opacity .35s ease';
+  el.style.transform=dir==='yes'?'translateX(120%) rotate(12deg)':'translateX(-120%) rotate(-12deg)';
+  el.style.opacity='0';
+  if(dir==='yes'){showPersonaBanner('correct');showToast('✅ Got it! Next review in 4 days','success');}
+  else{showPersonaBanner('wrong');showToast('🔄 Added to review queue','warn');}
+  // Haptic
+  if(navigator.vibrate)navigator.vibrate(dir==='yes'?[50]:[80,30,80]);
+  setTimeout(()=>{
+    currentFC=(currentFC+1)%CARDS.length;
+    el.style.transition='none';el.style.transform='';el.style.opacity='1';
+    setTimeout(()=>{el.style.transition='';renderFC();},50);
+  },350);
+  // Update deep work mode
+  deepFCIndex=(deepFCIndex+1)%CARDS.length;
+  document.getElementById('deepFCText').textContent=CARDS[deepFCIndex].q;
+  deepFlipped=false;
+}
+
+// ════════════════════════════════════════
+// SOCRATIC QUIZ
+// ════════════════════════════════════════
+function initSocratic(){
+  currentSQ=0;sqAttempts=0;
+  const chat=document.getElementById('socChat');
+  chat.innerHTML='';
+  renderSQ();
+}
+
+function renderSQ(){
+  const q=SOCRATIC_QS[currentSQ%SOCRATIC_QS.length];
+  document.getElementById('sqNum').textContent=currentSQ+1;
+  const chat=document.getElementById('socChat');
+  const bubble=document.createElement('div');
+  bubble.className='soc-bubble soc-ai';
+  const avatars={motivator:'🚀',academic:'🎓',sarcastic:'😏'};
+  bubble.innerHTML=`<span style="font-size:10px;color:var(--cobalt2);font-weight:700;display:block;margin-bottom:6px;">${avatars[currentPersona]} AI Tutor</span>${q.q}`;
+  chat.appendChild(bubble);
+  chat.scrollTop=chat.scrollHeight;
+  const area=document.getElementById('socOptArea');
+  area.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const d=document.createElement('div');d.className='soc-opt';d.textContent=o;
+    d.onclick=()=>socAnswer(i,d,q);
+    area.appendChild(d);
+  });
+}
+
+function socAnswer(idx,el,q){
+  sqAttempts++;
+  if(idx===q.correct){
+    el.style.borderColor='var(--green)';el.style.background='rgba(0,245,135,.1)';el.style.color='var(--green)';
+    document.getElementById('socOptArea').querySelectorAll('.soc-opt').forEach(o=>o.onclick=null);
+    addAIBubble(PERSONA_RESPONSES[currentPersona].correct);
+    if(navigator.vibrate)navigator.vibrate([50]);
+    setTimeout(()=>{
+      currentSQ++;sqAttempts=0;
+      if(currentSQ>=SOCRATIC_QS.length*3){
+        addAIBubble('🎉 Quiz complete! Outstanding Socratic performance! Time to check your analytics.');
+        document.getElementById('socOptArea').innerHTML='<button class="btn btn-glow" onclick="go(\'analytics\')">📊 View Results →</button>';
+      } else {
+        renderSQ();
+      }
+    },1200);
+  } else {
+    el.classList.add('wrong');
+    if(navigator.vibrate)navigator.vibrate([80,30,80]);
+    // Socratic hint — ask leading question instead of giving answer
+    if(sqAttempts===1){
+      addAIBubble('🤔 Hmm, not quite. '+q.socratic_hint);
+      el.onclick=null;
+    } else if(sqAttempts===2){
+      addAIBubble('Getting closer! '+q.socratic_lead+' Try again!');
+    } else {
+      el.classList.add('hint');
+      addAIBubble('💡 Let me guide you: '+q.socratic_lead+' The correct answer is highlighted below.');
+      document.querySelectorAll('.soc-opt')[q.correct].style.borderColor='var(--amber)';
+      document.querySelectorAll('.soc-opt')[q.correct].style.background='rgba(255,183,3,.1)';
+    }
+  }
+}
+
+function addAIBubble(text){
+  const chat=document.getElementById('socChat');
+  const b=document.createElement('div');b.className='soc-bubble soc-ai';
+  const av={motivator:'🚀',academic:'🎓',sarcastic:'😏'};
+  b.innerHTML=`<span style="font-size:10px;color:var(--cobalt2);font-weight:700;display:block;margin-bottom:4px;">${av[currentPersona]} Tutor</span>${text}`;
+  chat.appendChild(b);chat.scrollTop=chat.scrollHeight;
+}
+
+function socSubmitFree(){
+  const inp=document.getElementById('socFreeInput');
+  const val=inp.value.trim();if(!val)return;
+  const chat=document.getElementById('socChat');
+  const b=document.createElement('div');b.className='soc-bubble soc-user';
+  b.innerHTML=`<span style="font-size:10px;color:var(--text3);display:block;margin-bottom:4px;">You</span>${val}`;
+  chat.appendChild(b);chat.scrollTop=chat.scrollHeight;
+  inp.value='';
+  // Simulate Socratic response
+  const replies={motivator:"I love your thinking! 🔥 You're on the right track — now think about what would happen if...",academic:"A reasonable hypothesis. However, according to the source material, the formal definition requires consideration of...",sarcastic:"Oh interesting. So you just... typed words. Allow me to point out what you missed in spectacular fashion... 😏"};
+  setTimeout(()=>addAIBubble(replies[currentPersona]),600);
+}
+
+// ════════════════════════════════════════
+// PERSONA
+// ════════════════════════════════════════
+let pendingPersona='motivator';
+function selectPersona(p,el){
+  pendingPersona=p;
+  document.querySelectorAll('.persona-card').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function applyPersona(){
+  currentPersona=pendingPersona;
+  const info={motivator:{av:'🚀',cls:'pa-mot',name:'The Motivator'},academic:{av:'🎓',cls:'pa-aca',name:'The Academic'},sarcastic:{av:'😏',cls:'pa-sar',name:'The Sarcastic Critic'}};
+  const i=info[currentPersona];
+  const avEl=document.getElementById('sbPersonaAv');
+  avEl.textContent=i.av;avEl.className='pers-avatar '+i.cls;
+  document.getElementById('sbPersonaName').textContent=i.name;
+  document.getElementById('tutorPersonaLabel').textContent=i.name;
+  closeModal('personaModal');
+  showToast('🎭 Persona switched to '+i.name,'success');
+}
+
+// ════════════════════════════════════════
+// AI TUTOR
+// ════════════════════════════════════════
+const TUTOR_RESP = {
+  eli5:{
+    default:"🧒 Okay so imagine your brain is like a sponge! When you study something and then WAIT a bit before studying it again, your brain goes 'Oh this must be important!' and squeezes it in really tight. That's spaced repetition!",
+    "Supervised Learning":"🧒 Imagine teaching a puppy tricks! You show it 'sit' a thousand times, saying 'YES good dog!' when it does it right. That's supervised — you're the teacher with the RIGHT answers!",
+    "Model Evaluation":"🧒 It's like a spelling test! You study your words (training), then your teacher gives you DIFFERENT words (test). If you can do those too, you really learned — not just memorized!",
+  },
+  deep:{
+    default:"The mathematical framework involves minimizing empirical risk: min_θ (1/n)Σᵢ L(h(xᵢ;θ), yᵢ) + λR(θ), where R(θ) is the regularization term controlling model complexity via the bias-variance decomposition.",
+  },
+  analogy:{
+    default:"Think of it like GPS navigation. Your initial route is your hypothesis. Each wrong turn is a training error. The GPS rereroutes (gradient descent) to find the optimal path. Overfitting = memorizing one specific route instead of understanding traffic patterns.",
+  }
+};
+
+function openTutor(){
+  const topic=CARDS[currentFC]?.t||'Supervised Learning';
+  document.getElementById('tutorTopic').textContent=topic;
+  openModal('tutorModal');
+  loadTutorResp(topic,'eli5');
+}
+function switchTone(tone,btn){
+  document.querySelectorAll('#toneBtns .btn').forEach(b=>{b.className='btn btn-sec btn-sm';});
+  btn.className='btn btn-pri btn-sm';
+  loadTutorResp(document.getElementById('tutorTopic').textContent,tone);
+}
+function loadTutorResp(topic,tone){
+  const el=document.getElementById('tutorResp');
+  el.innerHTML='<div style="display:flex;gap:4px;"><span style="display:inline-block;width:6px;height:6px;background:var(--cobalt2);border-radius:50%;animation:pulse2 .9s infinite;"></span><span style="display:inline-block;width:6px;height:6px;background:var(--cobalt2);border-radius:50%;animation:pulse2 .9s .15s infinite;"></span><span style="display:inline-block;width:6px;height:6px;background:var(--cobalt2);border-radius:50%;animation:pulse2 .9s .3s infinite;"></span></div>';
+  setTimeout(()=>{const r=TUTOR_RESP[tone];el.innerHTML=r[topic]||r['default']||'Deep explanation loading…';},1100);
+}
+
+// ════════════════════════════════════════
+// PODCAST
+// ════════════════════════════════════════
+function togglePodcast(){
+  podRunning=!podRunning;
+  document.getElementById('podPlayBtn').textContent=podRunning?'⏸':'▶';
+  document.getElementById('podWave').style.display=podRunning?'flex':'none';
+  if(podRunning){
+    podInterval=setInterval(()=>{
+      podSecs++;
+      const total=300;
+      const pct=Math.min((podSecs/total)*100,100);
+      document.getElementById('podFill').style.width=pct+'%';
+      const m=Math.floor(podSecs/60),s=(podSecs%60).toString().padStart(2,'0');
+      document.getElementById('podTime').textContent=`${m}:${s} / 5:00`;
+      if(podSecs>=total){clearInterval(podInterval);podRunning=false;document.getElementById('podPlayBtn').textContent='▶';document.getElementById('podWave').style.display='none';}
+    },1000);
+    // Speech synthesis
+    if('speechSynthesis' in window){
+      const utter=new SpeechSynthesisUtterance("Welcome to today's Lumina Study session. We're exploring Machine Learning fundamentals. Supervised learning is a type of machine learning where algorithms learn from labeled training data. The model learns a mapping from inputs to outputs, minimizing a loss function through gradient descent optimization. Key topics include neural networks, model evaluation with precision and recall, and advanced architectures like transformers which use attention mechanisms.");
+      utter.rate=1.0;utter.pitch=1.0;
+      utter.onend=()=>{if(podRunning){clearInterval(podInterval);podRunning=false;document.getElementById('podPlayBtn').textContent='▶';document.getElementById('podWave').style.display='none';}};
+      window.speechSynthesis.speak(utter);
+    }
+  } else {
+    clearInterval(podInterval);
+    if('speechSynthesis' in window)window.speechSynthesis.cancel();
+  }
+}
+function podSeek(s){podSecs=Math.max(0,podSecs+s);}
+function podClick(e){const r=e.currentTarget.getBoundingClientRect();const pct=(e.clientX-r.left)/r.width;podSecs=Math.floor(pct*300);}
+function generatePodcast(){showToast('🎙️ Generating new 5-min episode…','info');setTimeout(()=>{podSecs=0;document.getElementById('podFill').style.width='0%';document.getElementById('podTime').textContent='0:00 / 5:00';showToast('✅ Episode ready — press play!','success');},2500);}
+
+// ════════════════════════════════════════
+// FSRS ENGINE
+// ════════════════════════════════════════
+const DECAY_DATA=[
+  {topic:'Neural Networks',decay:72,color:'var(--red)'},
+  {topic:'Transformers',decay:65,color:'var(--red)'},
+  {topic:'SVM Kernels',decay:41,color:'var(--amber)'},
+  {topic:'Model Evaluation',decay:35,color:'var(--amber)'},
+  {topic:'Gradient Descent',decay:18,color:'var(--cobalt2)'},
+  {topic:'Supervised Learning',decay:8,color:'var(--green)'},
+];
+const SCHEDULE_DATA=[
+  {day:'Today',count:23,urgent:true},{day:'Tomorrow',count:17,urgent:false},
+  {day:'In 3 days',count:10,urgent:false},{day:'In 7 days',count:7,urgent:false},
+  {day:'In 14 days',count:4,urgent:false},
+];
+const RETENTION_DATA=[
+  {topic:'Linear Algebra',sm2:88,fsrs:94},{topic:'Supervised ML',sm2:72,fsrs:86},
+  {topic:'Neural Nets',sm2:45,fsrs:62},{topic:'Transformers',sm2:31,fsrs:49},
+];
+function renderFSRS(){
+  const dl=document.getElementById('fsrsDecayList');
+  if(dl.children.length)return;
+  DECAY_DATA.forEach(d=>{
+    dl.innerHTML+=`<div style="font-size:12px;margin-bottom:6px;">${d.topic}<span style="float:right;color:${d.color};font-size:11px;">${d.decay}% decay</span></div><div class="decay-bar"><div class="decay-fill" style="width:${d.decay}%;background:${d.color};"></div></div>`;
+  });
+  const sl=document.getElementById('fsrsSchedule');
+  SCHEDULE_DATA.forEach(s=>{
+    sl.innerHTML+=`<div style="display:flex;align-items:center;gap:10px;font-size:12px;padding:8px 12px;background:${s.urgent?'rgba(255,77,109,.07)':'var(--glass)'};border:1px solid ${s.urgent?'rgba(255,77,109,.2)':'var(--border)'};border-radius:var(--rs);"><span style="width:90px;color:var(--text2);">${s.day}</span><div style="flex:1;height:6px;background:var(--ink3);border-radius:3px;overflow:hidden;"><div style="height:100%;background:${s.urgent?'var(--red)':'var(--cobalt)'};border-radius:3px;width:${(s.count/25*100)}%;"></div></div><span style="font-weight:700;color:${s.urgent?'var(--red)':'var(--text2)'};">${s.count}</span></div>`;
+  });
+  const rb=document.getElementById('retentionBars');
+  RETENTION_DATA.forEach(r=>{
+    rb.innerHTML+=`<div><div style="font-size:12px;font-weight:600;margin-bottom:6px;">${r.topic}</div><div style="display:flex;gap:8px;align-items:center;"><span style="font-size:10px;color:var(--text3);width:40px;">SM-2</span><div style="flex:1;height:5px;background:var(--ink3);border-radius:3px;overflow:hidden;"><div style="height:100%;background:var(--text3);border-radius:3px;width:${r.sm2}%;"></div></div><span style="font-size:11px;color:var(--text3);width:30px;">${r.sm2}%</span></div><div style="display:flex;gap:8px;align-items:center;margin-top:4px;"><span style="font-size:10px;color:var(--cobalt2);width:40px;">FSRS</span><div style="flex:1;height:5px;background:var(--ink3);border-radius:3px;overflow:hidden;"><div style="height:100%;background:var(--cobalt2);border-radius:3px;width:${r.fsrs}%;"></div></div><span style="font-size:11px;color:var(--cobalt2);width:30px;">${r.fsrs}%</span></div></div>`;
+  });
+}
+
+// ════════════════════════════════════════
+// POMODORO
+// ════════════════════════════════════════
+function setPomoTime(m){pomoSeconds=m*60;resetPomo();}
+function resetPomo(){
+  clearInterval(pomoInterval);pomoRunning=false;
+  document.getElementById('pomoStartBtn').textContent='▶ Start';
+  const m=Math.floor(pomoSeconds/60),s=(pomoSeconds%60).toString().padStart(2,'0');
+  document.getElementById('pomoTimer').textContent=`${m}:${s}`;
+  document.getElementById('pomoMsg').textContent='Ready to focus? Start the timer!';
+}
+function togglePomo(){
+  pomoRunning=!pomoRunning;
+  document.getElementById('pomoStartBtn').textContent=pomoRunning?'⏸ Pause':'▶ Start';
+  if(pomoRunning){
+    pomoInterval=setInterval(()=>{
+      if(pomoSeconds<=0){clearInterval(pomoInterval);pomoRunning=false;document.getElementById('pomoStartBtn').textContent='▶ Start';document.getElementById('pomoTimer').textContent='Done!';document.getElementById('pomoMsg').textContent='🎉 Session complete! Take a break.';showToast('🍅 Pomodoro complete! Great work!','success');if(navigator.vibrate)navigator.vibrate([200,100,200]);return;}
+      pomoSeconds--;
+      const m=Math.floor(pomoSeconds/60),s=(pomoSeconds%60).toString().padStart(2,'0');
+      document.getElementById('pomoTimer').textContent=`${m}:${s}`;
+      const msgs=['Focus deep, you\'re doing great!','Half way there — keep going!','5 minutes left — final push!','Almost done! Stay strong!'];
+      const idx=Math.floor((1-pomoSeconds/(25*60))*msgs.length);
+      document.getElementById('pomoMsg').textContent=msgs[Math.min(idx,msgs.length-1)];
+      // Brain power simulation
+      const brainPct=Math.max(40,75-Math.floor((1-pomoSeconds/(25*60))*35));
+      updateBrainPower(brainPct);
+      if(brainPct<50)document.getElementById('pomoMsg').textContent='⚠️ Low brain power detected — 5-min break recommended!';
+    },1000);
+  } else clearInterval(pomoInterval);
+}
+
+function updateBrainPower(pct){
+  const arc=document.getElementById('brainArc');
+  const circ=2*Math.PI*52;
+  const offset=circ-(circ*(pct/100));
+  if(arc){arc.style.strokeDashoffset=offset;arc.style.stroke=pct>65?'var(--green)':pct>45?'var(--amber)':'var(--red)';}
+  const pel=document.getElementById('brainPct');
+  if(pel){pel.textContent=pct+'%';pel.style.color=pct>65?'var(--green)':pct>45?'var(--amber)':'var(--red)';}
+  const ml=document.getElementById('brainMsg');
+  if(ml)ml.textContent=pct>65?'🟢 Peak learning zone':pct>45?'🟡 Focus dipping':' 🔴 Take a break!';
+}
+
+// ════════════════════════════════════════
+// LO-FI BEATS (Web Audio API)
+// ════════════════════════════════════════
+function getAudioCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();return audioCtx;}
+function toggleLofi(){
+  if(lofiPlaying){stopLofi();}else{startLofi();}
+}
+function startLofi(){
+  try{
+    const ctx=getAudioCtx();lofiPlaying=true;
+    document.getElementById('lofiBtn').textContent='⏸ Stop';
+    document.getElementById('lofiEq').style.display='flex';
+    document.getElementById('lofiStatus').textContent='♫ Lo-Fi focus beats playing…';
+    // Create ambient drone
+    const freqs=[110,165,220,330,440,550];
+    lofiNodes=freqs.map((f,i)=>{
+      const osc=ctx.createOscillator();const gain=ctx.createGain();const filter=ctx.createBiquadFilter();
+      osc.type=i%2===0?'sine':'triangle';osc.frequency.value=f;
+      gain.gain.value=0.04/(i+1);filter.type='lowpass';filter.frequency.value=800;
+      osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
+      osc.start();
+      // LFO modulation
+      const lfo=ctx.createOscillator();const lfoGain=ctx.createGain();
+      lfo.frequency.value=0.1+i*0.05;lfoGain.gain.value=0.02;
+      lfo.connect(lfoGain);lfoGain.connect(gain.gain);lfo.start();
+      return {osc,gain,lfo};
+    });
+    showToast('🎵 Lo-Fi beats started','success');
+  }catch(e){showToast('Audio unavailable in this context','warn');}
+}
+function stopLofi(){
+  lofiPlaying=false;
+  lofiNodes.forEach(n=>{try{n.osc.stop();n.lfo.stop();}catch(e){}});
+  lofiNodes=[];
+  document.getElementById('lofiBtn').textContent='▶ Play';
+  document.getElementById('lofiEq').style.display='none';
+  document.getElementById('lofiStatus').textContent='440Hz ambient focus frequency';
+}
+
+// ════════════════════════════════════════
+// DEEP WORK MODE
+// ════════════════════════════════════════
+function enterDeepWork(){
+  document.getElementById('deepOverlay').classList.add('on');
+  document.getElementById('deepFCText').textContent=CARDS[deepFCIndex].q;
+  deepFlipped=false;
+  startLofi();
+  if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
+  showToast('🎯 Deep Work mode — distractions blocked','success');
+}
+function exitDeepWork(){
+  document.getElementById('deepOverlay').classList.remove('on');
+  stopLofi();
+  if(document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+}
+function deepFlip(){
+  const el=document.getElementById('deepFCText');
+  if(!deepFlipped){el.textContent=CARDS[deepFCIndex].a;el.style.color='var(--green)';deepFlipped=true;}
+  else{el.textContent=CARDS[deepFCIndex].q;el.style.color='';deepFlipped=false;}
+}
+
+// ════════════════════════════════════════
+// MODALS / TOAST / CONFETTI
+// ════════════════════════════════════════
+function openModal(id){document.getElementById(id).classList.add('on');}
+function closeModal(id){document.getElementById(id).classList.remove('on');}
+document.querySelectorAll('.mo').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('on');}));
+
+function showToast(msg,type='info'){
+  const t=document.getElementById('toast');
+  const ico={success:'✅',warn:'⚡',info:'ℹ️',error:'❌'};
+  document.getElementById('toastIco').textContent=ico[type]||'ℹ️';
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3000);
+}
+
+function fireConfetti(){
+  const w=document.getElementById('confWrap');
+  const cols=['#0047AB','#00f587','#ffb703','#bd93f9','#fff','#1a6fd8','#ff79c6'];
+  for(let i=0;i<80;i++){
+    const c=document.createElement('div');c.className='cf';
+    c.style.left=Math.random()*100+'vw';c.style.top='-10px';
+    c.style.background=cols[Math.floor(Math.random()*cols.length)];
+    c.style.animationDelay=Math.random()*2+'s';c.style.animationDuration=(2+Math.random()*2)+'s';
+    c.style.width=(5+Math.random()*8)+'px';c.style.height=(5+Math.random()*8)+'px';
+    w.appendChild(c);
+  }
+  setTimeout(()=>w.innerHTML='',5000);
+}
+
+// ════════════════════════════════════════
+// WEEKLY BARS
+// ════════════════════════════════════════
+document.querySelectorAll('.weekly-bar').forEach(b=>{b.style.height=b.dataset.h+'%';});
+
+// ════════════════════════════════════════
+// TOUCH SWIPE
+// ════════════════════════════════════════
+let tx0=0;
+document.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX;},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(!document.getElementById('view-flash').classList.contains('on'))return;
+  const dx=e.changedTouches[0].clientX-tx0;
+  if(Math.abs(dx)>55)fcSwipe(dx<0?'no':'yes');
+});
+
+// ════════════════════════════════════════
+// MOBILE TOPBAR BUTTON
+// ════════════════════════════════════════
+if(window.innerWidth<=768)document.getElementById('menuBtn').style.display='';
+
+// ════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════
+drawMiniGalaxy();
+// Animate prediction ring on load
+setTimeout(()=>{
+  const fill=document.getElementById('predFill');
+  const range=document.getElementById('predRange');
+  if(fill){fill.style.width='88%';}
+  if(range){range.style.left='84%';range.style.width='8%';}
+},500);
+</script>
+</body>
+</html>
